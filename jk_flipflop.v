@@ -21,7 +21,7 @@
 
 
 module jk_flipflop(
-    input J, K, clock,
+    input J, K, clock, reset,
     output Q, notQ
     );
     wire D;
@@ -31,7 +31,8 @@ module jk_flipflop(
     .D(D),
     .clock(clock),
     .Q(Q),
-    .notQ(notQ)
+    .notQ(notQ),
+    .reset(reset)
     );
     
     

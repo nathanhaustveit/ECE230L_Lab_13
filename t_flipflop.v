@@ -21,16 +21,17 @@
 
 
 module t_flipflop(
-    input T, clock,
+    input T, clock, reset,
     output Q, notQ
-    );
+);
     
     jk_flipflop first(
-    .J(T),
-    .K(T),
-    .clock(clock),
-    .Q(Q),
-    .notQ(notQ)
+        .J(T),
+        .K(T),
+        .clock(clock),
+        .Q(Q),
+        .notQ(notQ),
+        .reset(reset)
     );
     
 endmodule

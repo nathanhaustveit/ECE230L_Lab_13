@@ -22,9 +22,11 @@
 
 module d_flipflop(
     input D,
+    input reset,
     input clock,
     output reg Q,
     output notQ
+    
     );
     
     initial begin
@@ -32,7 +34,7 @@ module d_flipflop(
     end
     
     always @(posedge clock) begin
-         Q <= D;
+         Q <= reset ? 1'b0 : D;
     end
      assign notQ = ~Q;
       

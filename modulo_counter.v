@@ -31,7 +31,7 @@ module modulo_counter(
     wire [2:0] carry;
     
     wire at_count; //when 110 is the state
-    
+    assign at_count = countStateBit[2] & countStateBit[1] & ~countStateBit[0];
     full_adder first (
         .cin(0),
         .B(1),
@@ -40,10 +40,11 @@ module modulo_counter(
         .cout(carry[0])
     );
     
-    d_filpflop ff_fisrt (
+    d_flipflop ff_fisrt (
         .clock(clock),
         .D(storage[0]),
-        .Q(countStateBit[0])
+        .Q(countStateBit[0]),
+        .reset(at_count | reset)
     );
     
     full_adder second (
@@ -54,10 +55,11 @@ module modulo_counter(
         .cout(carry[1])
     );
     
-    d_filpflop ff_second (
+    d_flipflop ff_second (
         .clock(clock),
         .D(storage[1]),
-        .Q(countStateBit[1])
+        .Q(countStateBit[1]),
+        .reset(at_count | reset)
     );
     
     full_adder third (
@@ -68,18 +70,20 @@ module modulo_counter(
         .cout(carry[2])
     );
     
-    d_filpflop ff_third (
+    d_flipflop ff_third (
         .clock(clock),
         .D(storage[2]),
-        .Q(countStateBit[2])
+        .Q(countStateBit[2]),
+        .reset(at_count | reset)
     );
     
-    assign at_count = countStateBit[2] & countStateBit[1] & ~countStateBit[0];
+
     //u want some logic in here to reset ur d ffs when at_count = 1 OR ur regular reset = 1
-    d_flipflop ff_fourth (
-        .D(at_count),
+    t_flipflop ff_fourth (
+        .T(at_count),
         .Q(coutOutput),
-        .clock(clock)
+        .clock(clock),
+        .reset(reset)
     );
     
 endmodule

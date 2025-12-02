@@ -25,6 +25,17 @@ module top(
     output [6:0] led
     );
      
+    modulo_counter first (
+        .reset(btnU),
+        .clock(btnC),
+        .coutOutput(led[6]),
+        .countStateBit(led[5:3])
+    );
     
-    
+    ripple_counter second (
+        .stage(led[2:0]),
+        .clock(btnC),
+        .reset(btnU)
+    );
+        
 endmodule
